@@ -28,7 +28,7 @@ def mkfile():
 
 def dbRead(db):
     db = open(db, "r")  # opens file in read mode
-
+    print(db.read())
 
 def dbWrite(db):
     db = open(db, "a")  # opens file in write mode
@@ -36,15 +36,12 @@ def dbWrite(db):
     match usr:
         case "m" | "mkentry" | "mk":  # makes a entry into databace table
             print()
-        case "d" | "deleat" | "rm" | "rmentry":  # removes entry form db table
-            print()
-        case "mt" | "mktable" | "mkt":  # makes a new table
-            print()
-        case "rmt" | "rmtable":
+        case "d" | "delete" | "rm" | "rmentry":  # removes entry form db table
             print()
         case "i" | "init":
             print("initalising database")
-            db.write("ENTRYS::0x0, ")
+            db.write("ENTRYS::0x0, ROWS::0x0\n")
+            dbWrite(dbFile)
         case ValueError:
             print("invalid syntax try agin")
             dbWrite()
