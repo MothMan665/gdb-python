@@ -23,7 +23,7 @@ def dbfind():
 def mkfile():
     open("data.gdb", "a").close()  # creats a file caled data.gdb
     print("db file made")
-    dbfind()  
+    dbfind()
 
 
 def dbRead(db):
@@ -31,13 +31,20 @@ def dbRead(db):
 
 
 def dbWrite(db):
-    db = open(db, "w")  # opens file in write mode
+    db = open(db, "a")  # opens file in write mode
     usr = str(input(""))
     match usr:
-        case "m" | "mkentry" | "mk":
+        case "m" | "mkentry" | "mk":  # makes a entry into databace table
             print()
-        case "d" | "deleat":
+        case "d" | "deleat" | "rm" | "rmentry":  # removes entry form db table
             print()
+        case "mt" | "mktable" | "mkt":  # makes a new table
+            print()
+        case "rmt" | "rmtable":
+            print()
+        case "i" | "init":
+            print("initalising database")
+            db.write("ENTRYS::0x0, ")
         case ValueError:
             print("invalid syntax try agin")
             dbWrite()
@@ -46,7 +53,7 @@ def dbWrite(db):
 def help(funk):
     match funk:
         case "inputs":
-
+            print("")
             inputs()
 
 
