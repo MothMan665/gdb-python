@@ -1,8 +1,5 @@
-ID:000, NAME: , ...
+ENTRYS::0x0, ROWS::0x0
+ID, NAME::STR, AGE::INT, ...
 
 
-table:
-(
-		[ { id }, { name }, ... ]
-		[ {    }, {      }]
-)
+1, asdasd, ...

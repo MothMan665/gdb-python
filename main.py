@@ -23,6 +23,7 @@ def dbfind():
 def mkfile():
     open("data.gdb", "a").close()  # creats a file caled data.gdb
     print("db file made")
+    print("init the DB by going to write mode and using i")
     dbfind()
 
 
@@ -30,21 +31,33 @@ def dbRead(db):
     db = open(db, "r")  # opens file in read mode
     print(db.read())
 
+
 def dbWrite(db):
     db = open(db, "a")  # opens file in write mode
-    usr = str(input(""))
+    usr = str(input("enter write option: "))
     match usr:
         case "m" | "mkentry" | "mk":  # makes a entry into databace table
-            print()
+            mkentry(dbFile)
+            db.Write()
         case "d" | "delete" | "rm" | "rmentry":  # removes entry form db table
             print()
         case "i" | "init":
-            print("initalising database")
-            db.write("ENTRYS::0x0, ROWS::0x0\n")
-            dbWrite(dbFile)
+            init(dbFile)
         case ValueError:
             print("invalid syntax try agin")
             dbWrite()
+
+
+def mkentry(db):
+    db = open()
+
+
+def init(db):
+    db = open(db, "w")
+    print("initalising database")
+    db.write("ENTRYS::0x0, ROWS::0x0\n")
+    db.write()
+    dbWrite(dbFile)
 
 
 def help(funk):
@@ -55,6 +68,10 @@ def help(funk):
 
 
 def inputs():
+    print("Read Mode        r")
+    print("Write Mode       w")
+    print("Help             h")
+    print("Exit             e")
     usr = str(input("select mode: ")).lower()
     match usr:
         case "w" | "write":
