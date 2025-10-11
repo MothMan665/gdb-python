@@ -53,10 +53,17 @@ def mkentry(db):
 
 
 def init(db):
-    db = open(db, "w")
+    db = open(db, "w")  # opens in write mode
     print("initalising database")
-    db.write("ENTRYS::0x0, ROWS::0x0\n")
-    db.write()
+    rowint = int(input(""))  # gets row number
+    db.write(f"ENTRYS::0x0, ROWS::0x{rowint}\n")  # writes db file meta data
+    dbrows = "ID,"
+    while rowint == 0:  # stiches rows ito one var
+        rowname, rowtype = (str(input("enter row name and type: ")).split()).upper()
+        row = " {rowname}::{rowtype},"
+        dbrows = dbrows + row
+        rowint = rowint - 1
+    db.write(dbrows)
     dbWrite(dbFile)
 
 
