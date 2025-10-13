@@ -1,6 +1,6 @@
 import os
 
-dbFile = ""  # global var for  db file name
+dbFile = ""  # global var for db file name
 
 
 def dbfind():
@@ -33,7 +33,7 @@ def dbRead(db):
 
 
 def dbWrite(db):
-    db = open(db, "a")  # opens file in write mode
+    #    db = open(db, "a")  # opens file in write mode
     usr = str(input("enter write option: "))
     match usr:
         case "m" | "mkentry" | "mk":  # makes a entry into databace table
@@ -43,6 +43,8 @@ def dbWrite(db):
             print()
         case "i" | "init":
             init(dbFile)
+        case "h" | "help":
+            help("dbwrite")
         case ValueError:
             print("invalid syntax try agin")
             dbWrite()
@@ -53,16 +55,21 @@ def mkentry(db):
 
 
 def init(db):
+    datatypes = ["str", "int", "float", "bool"]
     db = open(db, "w")  # opens in write mode
     print("initalising database")
     rowint = int(input("number of rows: "))  # gets row number
     rowint = rowint + 1
-    db.write(f"ENTRYS::0x0, ROWS::0x{rowint}\n")  # writes db file meta data
-    rowint = rowint - 0
+    db.write(f"ENTRYS::0, ROWS::{rowint}\n")  # writes db file meta data
+    rowint = rowint - 1
     dbrows = "ID,"
     while True:
         print(rowint)
-        rowname, rowtype = str(input("enter row name and type: ")).split() # stiches rows ito one var
+        rowname, rowtype = str(input("enter row name and type: ")).split()  # stiches rows ito one var
+        try:
+            rowtype == datatypes
+        except:
+                pass
         rowname = rowname.upper()
         rowtype = rowtype.upper()
         row = f" {rowname}::{rowtype},"
@@ -70,6 +77,7 @@ def init(db):
         rowint = rowint - 1
         if rowint == 0:
             db.write(dbrows)
+            db.write("\n \n")
             dbWrite(dbFile)
 
 
@@ -77,6 +85,12 @@ def help(funk):
     match funk:
         case "inputs":
             print("")
+            inputs()
+        case "dbwrite":
+            print("")
+            dbWrite(dbFile)
+        case ValueError:
+            print("invalid funk swithching to mode selection")
             inputs()
 
 
@@ -104,5 +118,3 @@ def inputs():
 
 dbfind()
 inputs()
-# db = Path("")
-# db = open()
