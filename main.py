@@ -60,7 +60,7 @@ def init(db):
     dbrows = "ID,"
     while rowint == 0:  # stiches rows ito one var
         rowname, rowtype = (str(input("enter row name and type: ")).split()).upper()
-        row = " {rowname}::{rowtype},"
+        row = f" {rowname}::{rowtype},"
         dbrows = dbrows + row
         rowint = rowint - 1
     db.write(dbrows)
