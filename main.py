@@ -34,7 +34,14 @@ def dbRead(db):
 
 def dbWrite(db):
     #    db = open(db, "a")  # opens file in write mode
-    usr = str(input("enter write option: "))
+    try:
+        usr = str(input("enter write option: "))
+    except ValueError:
+        print("invalid syntax try agin")
+        dbWrite(dbFile)
+    except SyntaxError:
+        print("invalid syntax try agin")
+        dbWrite(dbFile)
     match usr:
         case "m" | "mkentry" | "mk":  # makes a entry into databace table
             mkentry(dbFile)
@@ -45,13 +52,11 @@ def dbWrite(db):
             init(dbFile)
         case "h" | "help":
             help("dbwrite")
-        case ValueError:
-            print("invalid syntax try agin")
-            dbWrite()
 
 
 def mkentry(db):
-    db = open()
+    dbmetar = open(db, "r")
+    db = open(db, "a")
 
 
 def init(db):
