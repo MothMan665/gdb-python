@@ -32,10 +32,10 @@ def dbRead(db):
     print(db.read())
 
 
-def dbWrite(db):
+def dbWrite():
     #    db = open(db, "a")  # opens file in write mode
     try:
-        usr = str(input("enter write option: "))
+        usr = str(input("enter write option: ")).lower()
     except ValueError:
         print("invalid syntax try agin")
         dbWrite(dbFile)
@@ -45,18 +45,31 @@ def dbWrite(db):
     match usr:
         case "m" | "mkentry" | "mk":  # makes a entry into databace table
             mkentry(dbFile)
-            db.Write()
+#            db.Write()
         case "d" | "delete" | "rm" | "rmentry":  # removes entry form db table
             print()
         case "i" | "init":
             init(dbFile)
         case "h" | "help":
             help("dbwrite")
+        case "e" | "exit":
+            inputs()
 
 
 def mkentry(db):
-    dbmetar = open(db, "r")
-    db = open(db, "a")
+    db = open(db, "r")
+    content = db.readlines()
+    dbSize = content[0]
+    dbData = content[1]
+    entryID = dbSize.find("ENTRYS::")
+    rowint = dbSize.find("ROWS::")
+
+    print(rowint)
+    print(entryID)
+    print(dbSize)
+    print(dbData)
+#    print(*dbmeta, sep="\n")
+#    db = open(db, "a")
 
 
 def init(db):
@@ -73,8 +86,8 @@ def init(db):
         rowname, rowtype = str(input("enter row name and type: ")).split()  # stiches rows ito one var
         try:
             rowtype == datatypes
-        except:
-                pass
+        except ValueError:
+            print("invalid Data Type")
         rowname = rowname.upper()
         rowtype = rowtype.upper()
         row = f" {rowname}::{rowtype},"
@@ -108,7 +121,7 @@ def inputs():
     match usr:
         case "w" | "write":
             print("opened in write mode")
-            dbWrite(dbFile)
+            dbWrite()
         case "r" | "read":
             print("opened in read mode")
             dbRead(dbFile)
