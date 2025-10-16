@@ -61,13 +61,19 @@ def mkentry(db):
     content = db.readlines()
     dbSize = content[0]
     dbData = content[1]
-    entryID = dbSize.find("ENTRYS::")
+    entrys = dbSize.find("ENTRYS::")
     rowint = dbSize.find("ROWS::")
+    entryID = entryint + 1
+    print(dbData)
+
+
+    row = f", {data}"
+    rowEntry = rowEntry + row 
+    entry = f"{entrysID}{rowEntry}"
 
     print(rowint)
     print(entryID)
     print(dbSize)
-    print(dbData)
 #    print(*dbmeta, sep="\n")
 #    db = open(db, "a")
 
