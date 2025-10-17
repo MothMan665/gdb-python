@@ -60,17 +60,20 @@ def mkentry(db):
     db = open(db, "r")
     content = db.readlines()
     dbSize = content[0]
+    entrys = dbSize.find("ENTRYS::")
+    rowint = dbSize.find("ROWS::")
+    entrys + 8
+    entryint = db.read(entrys)
+    print(entryint)
+    entryID = 0
+    #entryID = entryint + 1
+
     dbData = content[1]
-    entrys = dbSize.find("ENTRYS::") + 8
-    rowint = dbSize.find("ROWS::") + 6
-    
-    entryID = entrys + 1
-    print(dbData)
-
-
+    data = 1
     row = f", {data}"
-    rowEntry = rowEntry + row
-    entry = f"{entrysID}{rowEntry}"
+    rowEntry = ""
+    rowEntry = rowEntry + row 
+    entry = f"{entryID}{rowEntry}"
 
     print(rowint)
     print(entryID)
@@ -87,19 +90,14 @@ def init(db):
     rowint = rowint + 1
     db.write(f"ENTRYS::0, ROWS::{rowint}\n")  # writes db file meta data
     rowint = rowint - 1
-    hex(rowint)
     dbrows = "ID,"
     while True:
         print(rowint)
         rowname, rowtype = str(input("enter row name and type: ")).split()  # stiches rows ito one var
         try:
-            rowtype in datatypes
+            rowtype == datatypes
         except ValueError:
             print("invalid Data Type")
-            continue
-        else:
-            print("data type invalid")
-            continue
         rowname = rowname.upper()
         rowtype = rowtype.upper()
         row = f" {rowname}::{rowtype},"
