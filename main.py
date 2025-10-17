@@ -1,7 +1,8 @@
 import os
 
 dbFile = ""  # global var for db file name
-
+entryint = 0  # global var for number of entrys
+rowint = 0  # global var for number of rows
 
 def dbfind():
     global dbFile  # declears dbFile as global var
@@ -18,6 +19,19 @@ def dbfind():
             case ValueError:
                 print("invalid syntax try again")
                 dbfind()
+
+
+def meta(db):
+    global entryint
+    global rowint
+    db = open(db, "r")
+    content = db.readlines()
+    dbMeta = content[0]
+    print(dbMeta.split("::"))
+    
+#    print(dbMeta)
+#    dbEntrys = dbMeta.find("ENTRYS::")
+#    print(dbEntrys)
 
 
 def mkfile():
@@ -58,28 +72,7 @@ def dbWrite():
 
 def mkentry(db):
     db = open(db, "r")
-    content = db.readlines()
-    dbSize = content[0]
-    entrys = dbSize.find("ENTRYS::")
-    rowint = dbSize.find("ROWS::")
-    entrys + 8
-    entryint = db.read(entrys)
-    print(entryint)
-    entryID = 0
-    #entryID = entryint + 1
-
-    dbData = content[1]
-    data = 1
-    row = f", {data}"
-    rowEntry = ""
-    rowEntry = rowEntry + row 
-    entry = f"{entryID}{rowEntry}"
-
-    print(rowint)
-    print(entryID)
-    print(dbSize)
-#    print(*dbmeta, sep="\n")
-#    db = open(db, "a")
+        
 
 
 def init(db):
@@ -145,4 +138,5 @@ def inputs():
 
 
 dbfind()
-inputs()
+meta(dbFile)
+# inputs()
