@@ -4,6 +4,7 @@ dbFile = ""  # global var for db file name
 entryint = 0  # global var for number of entrys
 rowint = 0  # global var for number of rows
 
+
 def dbfind():
     global dbFile  # declears dbFile as global var
     for dbFile in os.listdir("."):  # lists files directory
@@ -70,9 +71,27 @@ def dbWrite():
             inputs()
 
 
-def mkentry(db):
-    db = open(db, "r")
-        
+def mkentry(db, entry, row, data, datatypes):
+    db = open(db, "a")
+    entryid = entry + 1
+    while row > 0:
+        dataname = datatypes[row]
+        print(f"enter {dataname} for entry {entryid}:")
+        try:
+            match data:
+                case "str":
+                    datatype = str(input())
+                case "int":
+                    datatype = int(input())
+                case "float":
+                    datatype = float(input())
+                case "bool":
+                    datatype = bool(input())
+        except ValueError:
+            print("Value Error")
+        except SyntaxError:
+            print("Syntax Error")
+        row = row - 1
 
 
 def init(db):
